@@ -9,8 +9,7 @@ docker rm -f $APP_NAME 2>/dev/null || true
 docker build -t $APP_NAME:$VERSION . 
 
 #https://docs.docker.com/reference/cli/docker/scout/cves/
-docker scout cves $APP_NAME:$VERSION --output ./vulns.report
-docker scout cves $APP_NAME:$VERSION --only-severity critical --exit-code
+docker scout cves $APP_NAME:$VERSION --output ./vulns.report --only-severity critical --exit-code
 docker scout sbom --output $APP_NAME.sbom $APP_NAME:$VERSION
 
 
